@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sabrine-ouarchane.github.io/">
 <meta property="og:title" content="Sabrine Ouarchane – AI &amp; Cybersecurity Portfolio">
-<meta property="og:description" content="AI &amp; Cybersecurity engineering student at ENSA Béni Mellal. Projects in secured computer vision, network security, Linux forensics, CTI and blockchain. Open to PFE internships from January 2027.">
+<meta property="og:description" content="AI &amp; Cybersecurity engineering student at ENSA Béni Mellal. Projects in secured computer vision, real-time attack detection, network security, Linux forensics, CTI and blockchain. Open to PFE internships from January 2027.">
 <meta property="og:image" content="https://sabrine-ouarchane.github.io/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -306,7 +306,7 @@ dialog.lb{max-height:92vh;overflow:auto}
           </dl>
         </div>
         <div class="stats">
-          <div><b>9</b><span>Projects</span></div>
+          <div><b>10</b><span>Projects</span></div>
           <div><b>2</b><span>Certificates</span></div>
           <div><b>2</b><span>Internships</span></div>
         </div>
@@ -329,7 +329,7 @@ dialog.lb{max-height:92vh;overflow:auto}
     <div class="sec-head">
       <p class="eyebrow">Selected work</p>
       <h2>Projects</h2>
-      <p class="lede">From AI-based HSE surveillance to Linux forensics and an audited DAO. The code for six of these projects is on GitHub.</p>
+      <p class="lede">From AI-based HSE surveillance to Linux forensics and an audited DAO. The code for nine of these projects is on GitHub.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="projGrid"></div>
@@ -544,7 +544,7 @@ dialog.lb{max-height:92vh;overflow:auto}
     {k:'GV',n:'Govern',d:"Frame security through compliance and risk management.",t:['GDPR','ISO 27001','ANSSI','DGSSI','Risk management','Responsible AI']},
     {k:'ID',n:'Identify',d:"Map and audit to know what is exposed.",t:['nmap','Lynis','OpenVAS','Security audit','OWASP','STRIDE']},
     {k:'PR',n:'Protect',d:"Harden systems, segment networks and control access.",t:['pfSense','WAN / LAN / DMZ','Captive portal','scrypt + RBAC','2-of-3 multisig','Slither']},
-    {k:'DE',n:'Detect',d:"Spot threats and hazardous situations, on the network and in the field.",t:['auditd','Wireshark','MITRE ATT&CK','Camera tampering','YOLOv8']},
+    {k:'DE',n:'Detect',d:"Spot threats and hazardous situations, on the network and in the field.",t:['auditd','Wireshark','MITRE ATT&CK','Kafka + Spark Streaming','Camera tampering','YOLOv8']},
     {k:'RS',n:'Respond',d:"Investigate a compromise and rebuild its timeline.",t:['Forensic analysis','IOCs','HMAC audit log','Kali Linux','Incident response']},
     {k:'RC',n:'Recover',d:"Fix, document and learn from the incident.",t:['Vulnerability report','Remediation plan','Docker','VirtualBox']}
   ];
@@ -570,6 +570,7 @@ dialog.lb{max-height:92vh;overflow:auto}
     {c:'cyber',l:'Networking',o:'Internship · Circet Maroc',t:"pfSense Lab: LAN/DMZ segmentation and captive portal",d:"Built during my internship at Circet Maroc: firewall, filtering rules, NAT and captive portal authentication in a VirtualBox environment.",s:['pfSense','DMZ','NAT','VirtualBox'],r:'pfsense-captive-portal-dmz-lab',img:['pfsense-lab.png']},
     {c:'ia',l:'AI · Compliance',o:'ENSA project',t:"Responsible, GDPR-compliant AI assistant",d:"Flask web app with a personal data filter, history, degraded mode and human oversight, designed to comply with the GDPR.",s:['Flask','GDPR','Privacy by design'],r:'assistant-ia-responsable-rgpd',img:['assistant-ia-rgpd.png']},
     {c:'ia',l:'Generative AI',o:'ENSA project',t:"Smart Campus Edge GenAI",d:"Generative AI assistant with an Edge/Cloud architecture, stress detection, GDPR filter and degraded mode.",s:['GenAI','Edge / Cloud','GDPR'],r:'smart-campus-edge-genai',img:['smart-campus-edge-genai.png']},
+    {c:'cyber',l:'Big Data · Detection',o:'ENSA project · team of 2',t:"AD-Hunter: real-time Active Directory attack detection",d:"Windows logs stream through Apache Kafka (KRaft, partitioned by host) into Spark Structured Streaming, where MITRE ATT&CK-mapped rules raise alerts: per-event rules evaluated in a single pass, 5-minute watermarked windows for password spraying and Kerberoasting, and a stream-stream join that links a remote service install to the connection behind it. A union-find correlation groups the alerts into incidents, drawn live on a floor plan of a simulated 300-employee company, from the compromised workstation to DCSync. Evaluated on real attack logs (OTRF, Splunk) hidden among 50,571 events: 17/17 attack steps detected, 0 false positives, 31 alerts merged into 3 incidents, 1,716 events/s on a laptop.",s:['Apache Kafka','Spark Structured Streaming','MITRE ATT&CK','Python','Streamlit','Docker'],r:'ad-hunter',img:['ad-hunter.png']},
     {c:'ai',l:'AI Security',o:'ENSA project',t:"Secure RAG for Cyber Threat Intelligence",d:"A retrieval-augmented assistant that answers SOC analysts' questions on CVEs, MITRE ATT&CK techniques and internal security procedures, citing a source for every claim, and stays reliable when its knowledge base is poisoned. Built on real data (NVD, MITRE ATT&CK v18, CISA KEV) with a local Llama 3.2 model served by Ollama, ChromaDB and hybrid retrieval (vector search plus exact CVE/ATT&CK ID matching) with multilingual cross-encoder re-ranking. Defense in depth across 5 gates and 13 mechanisms: provenance checks by ingestion channel and HMAC-signed procedures, context-aware prompt-injection quarantine, trust and freshness filtering, CVSS cross-checks against NVD, spotlighted prompts, and output validation (citation repair, graded grounding, invented-ID and dangerous-advice checks). Red-teamed with misleading, outdated, injected and spoofed documents: attack success dropped from 38% (naive RAG) to 0% while accuracy rose from 61% to 85%, with 0 false positives on 8,338 legitimate passages. Includes a Streamlit interface that compares the naive and secured pipelines side by side and shows every security decision.",s:['Python','RAG','LLM Security','Llama 3.2','Ollama','ChromaDB','Sentence-Transformers','Cross-encoder','MITRE ATT&CK','HMAC-SHA256','Streamlit'],r:'secure-cti-rag',img:['secure-cti-rag-banner.png']},
     {c:'cyber',l:'Audit',o:'ENSA project',t:"Linux Security Audit",d:"Manual and automated audit of an Ubuntu 24.04 server against ANSSI, DGSSI and CIS: a 68-control audit script, Lynis, OpenSCAP and OpenVAS, attack replay (nmap, Hydra, privilege escalation), safe and reversible hardening and a consolidation dashboard. ANSSI compliance raised from 41% to 90%.",s:['Lynis','OpenSCAP','OpenVAS','Hydra','ANSSI','DGSSI'],r:'audit-securite-linux',img:['audit-linux.png']},
     {c:'embarque',l:'Embedded',o:'ENSA project',t:"Embedded Smart Lock",d:"Multi-factor access control prototype on Raspberry Pi 4: RFID badge, face detection and iris recognition.",s:['Raspberry Pi 4','RFID','ArcFace','Biometrics'],img:['smart-lock-1.jpg','smart-lock-2.jpg'],photo:1}
@@ -599,7 +600,7 @@ dialog.lb{max-height:92vh;overflow:auto}
     {n:'Tools',d:"The tools I use for auditing and testing.",t:['Kali Linux','nmap','Hydra','Lynis','OpenVAS','Wireshark','pfSense','SonarQube','Docker']},
     {n:'Networks & systems',d:"Network administration and architecture.",t:['Linux (Ubuntu)','TCP/IP','WAN / LAN / DMZ architecture']},
     {n:'Artificial intelligence',d:"From LLMs to computer vision.",t:['LLMs and AI agents','RAG','Embeddings','Vector databases','Computer vision','YOLOv8','ArcFace','Machine Learning in Python']},
-    {n:'Languages & Big Data',d:"Programming languages and distributed processing.",t:['Python','Java','Spark']}
+    {n:'Languages & Big Data',d:"Programming languages and distributed processing.",t:['Python','Java','Spark','Spark Structured Streaming','Apache Kafka']}
   ];
   const tEl=document.getElementById('skillTabs'), kP=document.getElementById('skillPanel');
   skills.forEach((s,i)=>{
